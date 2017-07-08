@@ -1,22 +1,22 @@
-Instructions on how to setup Kudryavka on your local computer.
+Instructions on how to install Kudryavka on your local computer, create a virtual environment, setup the Postgres database and configure Django so that you can quickly get started.
 
-## Table of contents
+## Contents
 
-<!-- MarkdownTOC -->
+<!-- MarkdownTOC style="ordered" -->
 
-- [Installation](#installation)
-- [Configuration](#configuration)
-    - [Environment variables](#environment-variables)
-    - [Admin account](#admin-account)
-- [Database](#database)
-- [Running the server](#running-the-server)
+1. [Installation](#installation)
+1. [Configuration](#configuration)
+    1. [Environment variables](#environment-variables)
+    1. [Admin account](#admin-account)
+1. [Database](#database)
+1. [Running the server](#running-the-server)
 
 <!-- /MarkdownTOC -->
 
 
-## Installation
+# Installation
 
-First, clone my project locally
+First, clone my project locally using git:
 
     $ git clone git@github.com:TaijaQ/Kudryavka.git
 
@@ -24,58 +24,53 @@ Make sure you have Python installed. I use virtualenvwrapper to create a virtual
 
     $ pip install virtualenvwrapper
 
-Then create a new environment for your project in its directory, using the requirements file in my project to also automatically install the packages.
+Then create a new environment for your project in its directory, using the requirements file in my project to also automatically install the packages:
 
-    $ mkvirtualenv -r requirements.txt kudryavka
+    $ mkvirtualenv -r requirements.txt env_name
 
 If you want to install the required packages by hand, you can also run:
 
-    (env) $ pip install -r requirements.txt
+    (env_name) $ pip install -r requirements.txt
 
 To activate the environment, type:
 
-    $ workon kudryavka
+    $ workon env_name
 
-To stop working in the environment, you simply use:
+And stop working in the environment:
 
-    (env) $ deactivate
+    (env_name) $ deactivate
 
-## Configuration
+# Configuration
 
 We'll need to configure your settings before we can get to work.
 
-### Environment variables
+## Environment variables
 
-There are a few envirnoment variables used in the production settings. Run:
+There are a few envirnoment variables needed in the settings. The `django-dotenv` package supplies an implementation of `dotenv` for django. Create a file named `.env` in the project folder:
 
-    (env) $ nano secrets.sh
+    (env) $ nano .env
 
-Then add these lines to it:
+Then add these lines to it, filled with your own information:
 
-    export SECRET_KEY='your_secret_key'
-    export ACCESS_TOKEN=''
-    export DEBUG=True
-    export DATABASE_USER='user'
-    export DATABASE_NAME='name'
-    export USER_PASSWORD='password'
-    export TIME_ZONE='Europe/Helsinki'
+    SECRET_KEY='your_secret_key'
+    ACCESS_TOKEN=''
+    DEBUG=True
+    DATABASE_USER='user'
+    DATABASE_NAME='name'
+    USER_PASSWORD='password'
+    TIME_ZONE='Europe/Helsinki'
 
-Replacing the variables with your own information. Since you don't ever run `django-admin startproject`, which will automatically add a randomly-generated `SECRET_KEY` to a project, you can get one with [MiniWebTool's generator](http://www.miniwebtool.com/django-secret-key-generator/).
+Since you don't ever run `django-admin startproject`, which will automatically add a randomly-generated `SECRET_KEY` to a project, you can get one with [MiniWebTool's generator](http://www.miniwebtool.com/django-secret-key-generator/).
 
-After that, you will need to to load the variables into every terminal session with the command:
+>**NOTE!** Remember to add `.env` to your `.gitignore` file - don't commit it.
 
-    (env) $ source secrets.sh
-
-**NOTE!**
-Remember to add `secrets.sh` to your `.gitignore` file.
-
-### Admin account
+## Admin account
 
 You'll need to create a django superuser. Enter this command and it will ask for your information interactively:
 
-    (env) 4 ./manage.py createsuperuser
+    (env_name) 4 ./manage.py createsuperuser
 
-## Database
+# Database
 
 We need to create a Postgres database. If you don't have it, install it.
 
@@ -92,15 +87,14 @@ Then add the user and database name to the settings file.
 
 You will need to migrate the changes with this command:
 
+    (env_name) $ ./manage.py migrate
 
-    (env) $ ./manage.py createsuperuser
 
-
-## Running the server
+# Running the server
 
 In the project folder, run:
 
-    (env) $ ./manage.py runserver
+    (env_name) $ ./manage.py runserver
 
 Now you can visit the URL `http://127.0.0.1:8000/`, where you should see the Kudryavka project.
 

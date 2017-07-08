@@ -1,9 +1,9 @@
-Welcome to the Kudryavka wiki!
+Welcome to the Kudryavka wiki! Here you can find install and setup instructions as well as more detailed information on the development of the application and its architecture.
 
 ## Content
 
-### [Setup](https://github.com/TaijaQ/Kudryavka/wiki/Development)
+### [Setup](https://github.com/TaijaQ/Kudryavka/wiki/Setup)
 Detailed installation and configuration instructions
 
 ### [Development](https://github.com/TaijaQ/Kudryavka/wiki/Development)
-About the development of the Kudryavka project
+Ideas, plans and current development information
